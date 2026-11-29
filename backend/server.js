@@ -18,7 +18,10 @@ const PORT = process.env.PORT || 8011
 connectDB();
 
 app.use(cors({
-    origin: 'http://localhost:5173',
+    origin: [
+        'http://localhost:5173', // Replace with your frontend URL
+        'http://localhost:5174' 
+    ],
     credentials: true
 }));
 
