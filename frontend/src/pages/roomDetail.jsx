@@ -133,7 +133,7 @@ const RoomDetail = () => {
 
       const response = await axiosInstance.post(`/api/v1/user/create-booking/${id}`, { checkInDate, checkOutDate, paymentMethod, idempotencyKey });
       if (response.data.success) {
-        toast.success(response.data.message);
+        toast.success(response.data.message || "Booking created successfully");
         const { session_url } = response.data;
         window.location.replace(session_url);
         sessionStorage.removeItem("stripeCheckoutKey");

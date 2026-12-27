@@ -11,7 +11,7 @@ const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173"; // Repl
 
 // global variables
 const currency = 'USD'
-const deliveryCharge = 20
+const deliveryCharge = 10
 
 
 const createStripeSession = async (booking) => {
@@ -59,7 +59,6 @@ const createStripeSession = async (booking) => {
     }
   );
 };
-
 
 // user can create booking
 const createBooking = async (req, res) => {
@@ -187,66 +186,90 @@ const createBooking = async (req, res) => {
 }
 
 const handlePaymentIntent = async (paymentIntentId, payment) => {
-    const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
+  const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
 
-    const { bookingId, userId } = paymentIntent.metadata;
-    if (!bookingId || !userId) {
-        throw new Error("Payment metadata is missing");
+  const { bookingId, userId } = paymentIntent.metadata;
+
+  if (!bookingId || !userId) {
+    throw new Error("Payment metadata is missing");
+  }
+
+  const booking = await Booking.findOne({
+    _id: bookingId,
+    userId,
+  });
+
+  if (!booking) {
+    throw new Error("Booking not found");
+  }
+
+  if (payment) {
+    if (paymentIntent.status !== "succeeded") {
+      throw new Error("Payment is not successful");
     }
-    const booking = await Booking.findOne({
-        _id: bookingId,
-        userId,
-    });
-    if (!booking) {
-        throw new Error("Booking not found");
+
+    if (
+      paymentIntent.currency !== currency.toLowerCase() ||
+      paymentIntent.amount_received !== Math.round(booking.totalAmount * 100)
+    ) {
+      throw new Error("Payment amount or currency mismatch");
     }
-    // Never mark an booking paid unless Stripe confirms it.
-    if (payment && paymentIntent.status !== "succeeded") {
-        throw new Error("Payment is not successful");
-    }
-    if (payment && (paymentIntent.currency !== currency || paymentIntent.amount_received !== Math.round(booking.totalAmount * 100))) {
-        throw new Error("Payment amount or currency mismatch");
-    }
-    // Never downgrade a paid order.
+
+    // Already paid: safely ignore duplicate success events.
     if (booking.payment) {
-        throw new Error("Booking is already paid");
+      return;
     }
-    booking.payment = payment;
+
+    booking.payment = true;
     await booking.save();
+  } else {
+    // Never downgrade a successfully paid booking.
+    if (booking.payment) {
+      return;
+    }
+
+    booking.payment = false;
+    await booking.save();
+  }
 };
 
 const stripeWebhook = async (req, res) => {
-    const signature = req.headers["stripe-signature"]; // we get the signature when stripe send post request
+  const signature = req.headers["stripe-signature"];
 
-    let event;
-    try {
-        event = stripe.webhooks.constructEvent(
-            req.body,
-            signature,
-            process.env.STRIPE_WEBHOOK_SECRET
-        );
-    } catch (error) {
-        console.error("Invalid Stripe webhook:", error.message);
-        return res.status(400).send("Invalid webhook signature");
+  let event;
+
+  try {
+    event = stripe.webhooks.constructEvent(
+      req.body,
+      signature,
+      process.env.STRIPE_WEBHOOK_SECRET,
+    );
+  } catch (error) {
+    return res.status(400).send("Invalid webhook signature");
+  }
+
+  try {
+    switch (event.type) {
+      case "payment_intent.succeeded":
+        await handlePaymentIntent(event.data.object.id, true);
+        break;
+
+      case "payment_intent.payment_failed":
+      case "payment_intent.canceled":
+        await handlePaymentIntent(event.data.object.id, false);
+        break;
+
+      default:
+        break;
     }
-    try {
-        switch (event.type) {
-            case "payment_intent.succeeded":
-                await handlePaymentIntent(event.data.object.id, true);
-                break;
-            case "payment_intent.payment_failed":
-            case "payment_intent.canceled":
-                await handlePaymentIntent(event.data.object.id, false);
-                break;
-            default:
-                break;
-        }
-        return res.status(200).json({ received: true });
-    } catch (error) {
-        console.error("Stripe webhook processing error:", error);
-        // Stripe can retry events after a server error.
-        return res.status(500).json({ received: false });
-    }
+
+    return res.status(200).json({ received: true });
+  } catch (error) {
+    return res.status(500).json({
+      received: false,
+      message: error.message,
+    });
+  }
 };
 
 // 7. Verify the payment
