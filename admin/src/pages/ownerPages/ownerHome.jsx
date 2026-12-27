@@ -1,7 +1,7 @@
 import React from 'react'
 import { Outlet } from 'react-router-dom'
 import OwnerNavbar from '../../components/ownerComponents/ownerNavbar'
-import OwnerSidebar from '../../components/ownerComponents/ownerSideBar'
+import OwnerSidebar from '../../components/ownerComponents/ownerSidebar'
 // import OwnerFooter from '../../components/ownerComponents/ownerFooter'
 
 const OwnerHome = () => {
