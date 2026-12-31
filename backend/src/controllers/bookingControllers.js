@@ -220,15 +220,15 @@ const handlePaymentIntent = async (paymentIntentId, payment) => {
       return;
     }
 
-    booking.payment = true;
+    booking.paymentStatus = true;
     await booking.save();
   } else {
     // Never downgrade a successfully paid booking.
-    if (booking.payment) {
+    if (booking.paymentStatus) {
       return;
     }
 
-    booking.payment = false;
+    booking.paymentStatus = false;
     await booking.save();
   }
 };
@@ -286,7 +286,7 @@ const verifyStripePayment = async (req, res) => {
             return res.status(404).json({ success: false, message: "Booking not found" });
         }
 
-        if (!booking.payment) {
+        if (!booking.paymentStatus) {
             return res.status(200).json({success: false, payment: false, message:"Payment is pending confirmation. Please check again shortly."});
         }
 
