@@ -26,7 +26,7 @@ const MyBooking = () => {
       setLoader(true);
       const response = await axiosInstance.delete(`/api/v1/user/cancel-booking/${id}`);
       if (response.data.success) {
-        toast.success(response.data.message);
+        toast.success(response.data.message || "Booking cancelled successfully");
         setAllBookings((prev) => prev.filter((booking) => booking._id !== id));
       }
     } catch (error) {
@@ -165,10 +165,10 @@ const MyBooking = () => {
                     Amount
                   </th>
                   <th className="text-left px-6 py-5 text-sm uppercase tracking-wider text-gray-400">
-                    Payment
+                    Payment Status
                   </th>
                   <th className="text-left px-6 py-5 text-sm uppercase tracking-wider text-gray-400">
-                    Status
+                    Booking Status
                   </th>
                   <th className="text-right px-6 py-5 text-sm uppercase tracking-wider text-gray-400">
                     Actions
@@ -217,15 +217,13 @@ const MyBooking = () => {
                     <td className="px-6 py-6">
                       <span
                         className={`inline-flex items-center gap-2 px-3 py-2 rounded-full text-sm font-medium
-                                                ${booking.paymentStatus === "paid"
+                                                ${booking.paymentStatus === true
                             ? "bg-green-500/15 text-green-400"
-                            : booking.paymentStatus === "refunded"
-                              ? "bg-blue-500/15 text-blue-400"
-                              : "bg-yellow-500/15 text-yellow-400"
+                            : "bg-yellow-500/15 text-yellow-400"
                           }`}
                       >
                         <FaMoneyBillWave />
-                        {booking.paymentStatus}
+                        {booking.paymentStatus ? "Paid" : "Pending"}
                       </span>
                     </td>
 
