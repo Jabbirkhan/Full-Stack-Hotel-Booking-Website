@@ -306,17 +306,15 @@ const AllBookings = () => {
 
                   <div className="flex justify-between">
                     <span className="text-gray-400">
-                      Payment
+                      Payment Status
                     </span>
                     <span
-                      className={`px-3 py-1 rounded-full text-xs capitalize border ${booking.paymentStatus === "paid"
+                      className={`px-3 py-1 rounded-full text-xs capitalize border ${booking.paymentStatus === true
                         ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400"
-                        : booking.paymentStatus === "unpaid"
-                          ? "bg-orange-500/10 border-orange-500/20 text-orange-400"
-                          : "bg-purple-500/10 border-purple-500/20 text-purple-400"
+                        : "bg-orange-500/10 border-orange-500/20 text-orange-400"
                         }`}
                     >
-                      {booking.paymentStatus}
+                      {booking.paymentStatus ? "Paid" : "Pending"}
                     </span>
                   </div>
                 </div>
