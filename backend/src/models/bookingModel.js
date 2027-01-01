@@ -38,9 +38,8 @@ const bookingSchema = new mongoose.Schema({
         required: true  
     },
     paymentStatus:{
-        type: String,
-        default: "Pending",
-        enum: ["Pending", "Paid", "Refunded"]
+        type: Boolean,
+        default: false
     },
     deleteAt:{
         type: Date

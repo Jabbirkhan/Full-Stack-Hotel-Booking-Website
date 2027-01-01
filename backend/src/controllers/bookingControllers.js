@@ -216,7 +216,7 @@ const handlePaymentIntent = async (paymentIntentId, payment) => {
     }
 
     // Already paid: safely ignore duplicate success events.
-    if (booking.payment) {
+    if (booking.paymentStatus) {
       return;
     }
 
