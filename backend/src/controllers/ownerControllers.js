@@ -82,7 +82,7 @@ const loginOwner = async (req, res) =>{
     }
 }
 
-const verifyOwner = (req, res) => {
+const verifyOwner = async (req, res) => {
     try {
         return res.status(200).json({success: true, message: "Owner is authenticated", role: "owner"});
     } catch (error) {
@@ -90,17 +90,17 @@ const verifyOwner = (req, res) => {
     }
 }
 
-const ownerProfile = (req, res) => {
+const ownerProfile = async (req, res) => {
     try {
         const id = req.owner._id;
-        const owner = Owner.findById(id).select('isAccountVerified');
+        const owner = await Owner.findById(id).select('isAccountVerified');
         return res.status(200).json({success: true, owner});
     } catch (error) {
         return res.status(500).json({success: false, message: error.message});
     }
 }
 
-const logoutOwner = (req, res) => {
+const logoutOwner = async (req, res) => {
     try {
         res.clearCookie("hotelBookingOwnerToken", {
             httpOnly: true,
