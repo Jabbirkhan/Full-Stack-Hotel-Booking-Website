@@ -238,9 +238,9 @@ const MyBooking = () => {
                           }`}
                       >
                         {
-                          booking.status === "confirmed"
+                          booking.status === "Accepted" || booking.status === "Completed"
                             ? <FaCheckCircle />
-                            : booking.status === "pending"
+                            : booking.status === "Pending"
                               ? <FaClock />
                               : <FaTimesCircle />
                         }
