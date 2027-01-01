@@ -230,9 +230,9 @@ const MyBooking = () => {
                     <td className="px-6 py-6">
                       <span
                         className={`inline-flex items-center gap-2 px-3 py-2 rounded-full text-sm font-medium
-                                                ${booking.status === "confirmed"
+                            ${booking.status === "Accepted" || booking.status === "Completed"
                             ? "bg-green-500/15 text-green-400"
-                            : booking.status === "pending"
+                            : booking.status === "Pending"
                               ? "bg-yellow-500/15 text-yellow-400"
                               : "bg-red-500/15 text-red-400"
                           }`}

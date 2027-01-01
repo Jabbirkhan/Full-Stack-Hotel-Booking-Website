@@ -294,9 +294,9 @@ const AllBookings = () => {
                     </span>
                     <span
                       className={`px-3 py-1 rounded-full text-xs capitalize border 
-                        ${booking.status === "accepted" || booking.status === "completed"
+                        ${booking.status === "Accepted" || booking.status === "Completed"
                         ? "bg-green-500/10 border-green-500/20 text-green-400"
-                        : booking.status === "pending"
+                        : booking.status === "Pending"
                           ? "bg-yellow-500/10 border-yellow-500/20 text-yellow-400"
                           : "bg-red-500/10 border-red-500/20 text-red-400"
                         }`}
@@ -320,7 +320,7 @@ const AllBookings = () => {
                   </div>
                 </div>
 
-                <div className="flex justify-end gap-3 mt-6">
+                <div className="flex justify-between items-center gap-3 mt-6">
                   <span className="text-gray-400">
                       Update Booking Status
                     </span>
