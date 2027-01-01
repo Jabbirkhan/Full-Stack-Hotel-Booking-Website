@@ -293,7 +293,8 @@ const AllBookings = () => {
                       Booking Status
                     </span>
                     <span
-                      className={`px-3 py-1 rounded-full text-xs capitalize border ${booking.status === "confirmed"
+                      className={`px-3 py-1 rounded-full text-xs capitalize border 
+                        ${booking.status === "accepted" || booking.status === "completed"
                         ? "bg-green-500/10 border-green-500/20 text-green-400"
                         : booking.status === "pending"
                           ? "bg-yellow-500/10 border-yellow-500/20 text-yellow-400"
@@ -320,6 +321,9 @@ const AllBookings = () => {
                 </div>
 
                 <div className="flex justify-end gap-3 mt-6">
+                  <span className="text-gray-400">
+                      Update Booking Status
+                    </span>
                   <select className="text-gray-300"
                       onChange={(e) => updateBookingStatus(booking._id, e.target.value)}
                       value={booking.status}
