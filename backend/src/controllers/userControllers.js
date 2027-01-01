@@ -76,7 +76,7 @@ const userLogin = async (req, res) => {
       httpOnly: true,
       secure: true,
       sameSite: "none", // Prevent CSRF attacks
-      maxAge: 24 * 60 * 60 * 1000, // 1 day
+      maxAge: 1 * 60 * 60 * 1000, // 1 day
     };
 
     return res
@@ -116,7 +116,7 @@ const handleGoogleCallback = async (req, res) => {
       httpOnly: true,
       secure: true,
       sameSite: "none",
-      maxAge: 24 * 60 * 60 * 1000, // 1 day
+      maxAge: 1 * 60 * 60 * 1000, // 1 day
     };
 
     res.cookie("hotelBookingUserToken", hotelBookingUserToken, options);
@@ -156,7 +156,7 @@ const handleGithubCallback = async (req, res) => {
       httpOnly: true,
       secure: true,
       sameSite: "none", // Allow sending cookies in cross-origin requests (for OAuth callback)
-      maxAge: 24 * 60 * 60 * 1000, // 1 day
+      maxAge: 1 * 60 * 60 * 1000, // 1 day
     };
 
     res.cookie("hotelBookingUserToken", hotelBookingUserToken, options);

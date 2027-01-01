@@ -71,7 +71,7 @@ const loginOwner = async (req, res) =>{
             httpOnly: true,
             secure: true,
             sameSite: "none",
-            maxAge: 24 * 60 * 60 * 1000 // 1 day
+            maxAge: 1 * 60 * 60 * 1000 // 1 day
         }
 
         return res.status(200)

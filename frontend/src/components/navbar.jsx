@@ -19,12 +19,12 @@ const Navbar = () => {
     return null;
   }
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     try {
       if (auth.status !== "authenticated" || auth.role !== "user") {
         return navigate("/login");
       }
-      const response = axiosInstance.post("/api/v1/user/logout", {});
+      const response = await axiosInstance.post("/api/v1/user/logout", {});
       if (response.data.success) {
         toast.success(response.data.message || "Logout successful");
         setAuth({
